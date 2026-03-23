@@ -122,29 +122,6 @@ Directly download a processed file.
 | Extract Audio | `ffmpeg -y -i input -vn -acodec libmp3lame -q:a 4 output.mp3` |
 
 All commands use `subprocess.run()` with a list of arguments (no `shell=True`), a 120-second timeout, and captured stdout/stderr.
-
----
-
-## Example API Usage (curl)
-
-```bash
-# Submit job
-JOB=$(curl -s -X POST http://localhost:8000/process \
-  -H "Content-Type: application/json" \
-  -d '{"url":"https://www.w3schools.com/html/mov_bbb.mp4","operation":"thumbnail"}' \
-  | python3 -c "import sys,json; print(json.load(sys.stdin)['job_id'])")
-
-echo "Job ID: $JOB"
-
-# Poll until done
-while true; do
-  STATUS=$(curl -s http://localhost:8000/status/$JOB)
-  echo $STATUS
-  echo $STATUS | python3 -c "import sys,json; s=json.load(sys.stdin); exit(0 if s['status'] in ('done','error') else 1)" && break
-  sleep 1
-done
-```
-
 ---
 
 ## Sample Inputs
