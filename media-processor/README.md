@@ -155,21 +155,6 @@ done
 | `https://www.w3schools.com/html/mov_bbb.mp4` | compress | Smaller MP4 |
 | `https://www.w3schools.com/html/mov_bbb.mp4` | extract_audio | MP3 audio |
 | `https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4` | thumbnail | JPEG thumbnail |
-
----
-
-## Error Handling
-
-| Scenario | Handling |
-|----------|----------|
-| Invalid URL format | Pydantic validator rejects before download |
-| URL returns non-200 | `httpx` raises `HTTPStatusError` |
-| File too large (>500 MB) | Streaming check aborts download |
-| Unsupported format | FFmpeg returns non-zero; error captured from stderr |
-| FFmpeg not installed | Caught and returned as meaningful error |
-| Subprocess timeout | `subprocess.TimeoutExpired` caught after 120s |
-| Shell injection attempt | All args passed as list — `shell=False` always |
-
 ---
 
 ## Security Notes
